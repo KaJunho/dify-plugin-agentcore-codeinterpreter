@@ -1,0 +1,44 @@
+version: 0.0.1
+type: plugin
+author: aws
+name: agentcore
+label:
+  en_US: agentcore
+  ja_JP: agentcore
+  zh_Hans: agentcore
+  pt_BR: agentcore
+description:
+  en_US: agentcore tools
+  ja_JP: agentcore tools
+  zh_Hans: agentcore tools
+  pt_BR: agentcore tools
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/agentcore.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2025-09-16T18:18:17.696501+08:00
+privacy: PRIVACY.md
+verified: false

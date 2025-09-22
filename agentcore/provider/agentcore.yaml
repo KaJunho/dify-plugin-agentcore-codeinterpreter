@@ -1,0 +1,58 @@
+identity:
+  author: "aws"
+  name: "agentcore"
+  label:
+    en_US: "agentcore"
+    zh_Hans: "agentcore"
+  description:
+    en_US: "amazon bedrock agentcore code interpreter tool"
+    zh_Hans: "amazon bedrock agentcore code interpreter tool"
+  icon: "icon.svg"
+  tags:
+    - utilities
+credentials_for_provider:
+  aws_access_key_id:
+    type: secret-input
+    required: false
+    label:
+      en_US: aws access key
+    placeholder:
+      en_US: Please input your aws access key
+    help:
+      en_US: Get your ak from AWS
+    url: https://serpapi.com/manage-api-key
+  aws_secret_access_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: aws secret key
+    placeholder:
+      en_US: Please input your aws secret key
+    help:
+      en_US: Get your sk from AWS
+    url: https://serpapi.com/manage-api-key
+  aws_region:
+    type: text-input
+    required: false
+    label:
+      en_US: aws region
+    placeholder:
+      en_US: Please input your aws region
+    help:
+      en_US: Choose your aws region
+    url: https://serpapi.com/manage-api-key
+  code_interpreter_id:
+    type: text-input
+    required: true
+    label:
+      en_US: bedrock agentcore code interpreter id
+    placeholder:
+      en_US: Please input your code interpreter id
+    help:
+      en_US: Find this id via AWS bedrock agentcore console
+    url: https://serpapi.com/manage-api-key
+tools:
+  - tools/invoke_code_interpreter.yaml
+extra:
+  python:
+    source: provider/agentcore.py

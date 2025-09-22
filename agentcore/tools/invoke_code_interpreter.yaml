@@ -1,0 +1,141 @@
+identity:
+  name: "invoke_code_interpreter"
+  author: "aws"
+  label:
+    en_US: "invoke_code_interpreter"
+description:
+  human: 
+    en_US: > 
+      This tool offers an isolated code execution sandbox that allows you to perform various code interpreter actions.
+      Supported actions include:
+      (1) initiate a code interpreter session,
+      (2) stop a code interpreter session,
+      (3) execute python, javascript, or typescript code,
+      (4) execute terminal commands.
+      (5) write a file to the code interpreter session,
+      (6) read a file in the session
+      For detailed usage instructions, please refer to the description of the action_type parameter.
+  llm: agentcore code interpreter
+parameters:
+  - name: action_type
+    type: string
+    required: true
+    label:
+      en_US: action_type
+    human_description:
+      en_US: perform a code interpreter action
+    llm_description: >
+      Set the value of action_type to specify a code interpreter action that you want to perform. Available values include: init_session, stop_session, exec_code, exec_command, write_file, read_file. 
+      To perform a specific action, you may need to provide some other required arguments for the action. Please refer to the action details below to find out what arguments are required for each action.
+      Only provide action_type and other required arguments. Do not supply arguments that are not relevant to your chosen action.
+      <action_details>
+      1. init_session
+        This action is used to initiate a code interpreter session for code/command execution.
+        Args:
+          session_name (string): specify a name for the initiated session. The name should be unique and must not conflict with other session names.
+        Return:
+          ID of the initiated session.
+      2. stop_session
+        This action is used to terminate a code interpreter session. You should stop the session if you no longer use it.
+        Args:
+          session_id (string): The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+        Return:
+          Execution result in text.
+      3. exec_code
+        This action is used to execute python, javascript, or typescript code.
+        Args:
+          session_id (string): The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+          language (string): The programming language of the code to execute. Available values include python, javascript, typescript.
+          code (string): The code to execute in a code interpreter session. This is the source code in the specified programming language that will be executed by the code interpreter.
+        Return:
+          Execution result in text.
+      4. exec_command
+        This action is used to execute terminal commands within the sandbox environment.
+        Args:
+          session_id (string): The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+          command (string): The terminal command to execute in a code interpreter session.
+        Return:
+          Execution result in text.
+      5. write_file
+        This action is used to write a file to the specified code interpreter session.
+        Args:
+          session_id (string): The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+          file_path (string): Provide a path for the file you want to write.
+          file_content (string): The text input content of the file you want to write.
+        Return:
+          Execution result in text.
+      6. read_file
+        This action is used to read a file in the specified code interpreter session.
+        Args:
+          session_id (string): The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+          file_path (string): Provide a path of the file you want to read.
+        Return:
+          Execution result in text.
+      </action_details>
+    form: llm
+  - name: session_name
+    type: string
+    required: false
+    label:
+      en_US: session_name
+    human_description:
+      en_US: session name
+    llm_description: Name of the session to be initiated.
+    form: llm
+  - name: session_id
+    type: string
+    required: false
+    label:
+      en_US: session id
+    human_description:
+      en_US: The unique identifier of the code interpreter session to use.
+    llm_description: The unique ID of the code interpreter session to use. This is created with init_session action and can be stopped with stop_session action.
+    form: llm
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: language
+    human_description:
+      en_US: programming language of the code
+    llm_description: The programming language of the code to execute. Available values include python, javascript, typescript.
+    form: llm
+  - name: code
+    type: string
+    required: false
+    label:
+      en_US: code
+    human_description:
+      en_US: code to be executed
+    llm_description: The code to execute in a code interpreter session. This is the source code in the specified programming language that will be executed by the code interpreter.
+    form: llm
+  - name: command
+    type: string
+    required: false
+    label:
+      en_US: command
+    human_description:
+      en_US: command to be executed
+    llm_description: The terminal command to execute in a code interpreter session.
+    form: llm
+  - name: file_path
+    type: string
+    required: false
+    label:
+      en_US: file_path
+    human_description:
+      en_US: path of the file
+    llm_description: The path of the file you want to write or read.
+    form: llm
+  - name: file_content
+    type: string
+    required: false
+    label:
+      en_US: file_content
+    human_description:
+      en_US: content of the file to write
+    llm_description: The text content of the file you want to write.
+    form: llm
+extra:
+  python:
+    source: tools/invoke_code_interpreter.py
